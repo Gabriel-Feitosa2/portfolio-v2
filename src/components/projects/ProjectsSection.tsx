@@ -1,49 +1,54 @@
-import React, { useState } from 'react';
-import { useLanguage } from '../../context/LanguageContext';
-import { projectsData } from '../../data/projects';
-import { Project } from '../../types';
-import { SectionHeading } from '../ui/SectionHeading';
-import { ProjectCard } from './ProjectCard';
-import { ProjectModal } from './ProjectModal';
-import { Badge } from '../ui/Badge';
-import { playSciFiSound } from '../../utils/sound';
-import { 
-  PlusCircle, 
-  Terminal, 
-  Sparkles, 
-  Boxes, 
-  Code, 
-  FolderPlus 
-} from 'lucide-react';
+import React, { useState } from "react";
+import { useLanguage } from "../../context/LanguageContext";
+import { projectsData } from "../../data/projects";
+import { Project } from "../../types";
+import { SectionHeading } from "../ui/SectionHeading";
+import { ProjectCard } from "./ProjectCard";
+import { ProjectModal } from "./ProjectModal";
+import { Badge } from "../ui/Badge";
+import { playSciFiSound } from "../../utils/sound";
+import {
+  PlusCircle,
+  Terminal,
+  Sparkles,
+  Boxes,
+  Code,
+  FolderPlus,
+} from "lucide-react";
 
 export const ProjectsSection: React.FC = () => {
   const { t } = useLanguage();
-  const prj = t('projects');
+  const prj = t("projects");
 
-  const [activeFilter, setActiveFilter] = useState<'all' | 'ai' | 'fullstack' | 'frontend' | 'mobile'>('all');
+  const [activeFilter, setActiveFilter] = useState<
+    "all" | "ai" | "fullstack" | "frontend" | "mobile"
+  >("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   const filters = [
-    { id: 'all', label: prj.filterAll },
-    { id: 'ai', label: prj.filterAi },
-    { id: 'fullstack', label: prj.filterFullstack },
-    { id: 'frontend', label: prj.filterFrontend },
-    { id: 'mobile', label: prj.filterMobile },
+    { id: "all", label: prj.filterAll },
+    { id: "ai", label: prj.filterAi },
+    { id: "fullstack", label: prj.filterFullstack },
+    { id: "frontend", label: prj.filterFrontend },
+    { id: "mobile", label: prj.filterMobile },
   ];
 
-  const filteredProjects = activeFilter === 'all'
-    ? projectsData
-    : projectsData.filter(p => p.category === activeFilter);
+  const filteredProjects =
+    activeFilter === "all"
+      ? projectsData
+      : projectsData.filter((p) => p.category === activeFilter);
 
   const handleFilterClick = (filterId: any) => {
-    playSciFiSound('click');
+    playSciFiSound("click");
     setActiveFilter(filterId);
   };
 
   return (
-    <section id="projects" className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60">
+    <section
+      id="projects"
+      className="relative py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-800/60"
+    >
       <div className="max-w-6xl mx-auto">
-        
         <SectionHeading
           badge={prj.sectionBadge}
           title={prj.title}
@@ -59,8 +64,8 @@ export const ProjectsSection: React.FC = () => {
               onClick={() => handleFilterClick(f.id)}
               className={`px-4 py-2 rounded-sm text-xs font-mono uppercase tracking-wider transition-all duration-200 border ${
                 activeFilter === f.id
-                  ? 'bg-cyber-cyan text-space-950 font-bold border-cyber-cyan shadow-cyber-cyan'
-                  : 'bg-space-850 text-slate-300 border-slate-800 hover:border-cyber-cyan/50 hover:text-white'
+                  ? "bg-cyber-cyan text-space-950 font-bold border-cyber-cyan shadow-cyber-cyan"
+                  : "bg-space-850 text-slate-300 border-slate-800 hover:border-cyber-cyan/50 hover:text-white"
               }`}
             >
               {f.label}
@@ -80,7 +85,7 @@ export const ProjectsSection: React.FC = () => {
           ))}
 
           {/* Placeholder Card for Future Missions */}
-          <div className="glass-panel p-6 sm:p-7 rounded-sm border-dashed border-2 border-slate-800 hover:border-cyber-purple/50 flex flex-col justify-between transition-all group">
+          {/* <div className="glass-panel p-6 sm:p-7 rounded-sm border-dashed border-2 border-slate-800 hover:border-cyber-purple/50 flex flex-col justify-between transition-all group">
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Badge variant="purple" size="sm">
@@ -107,9 +112,8 @@ export const ProjectsSection: React.FC = () => {
                 <span>src/data/projects.ts</span>
               </span>
             </div>
-          </div>
+          </div> */}
         </div>
-
       </div>
 
       {/* Case Study Modal */}
